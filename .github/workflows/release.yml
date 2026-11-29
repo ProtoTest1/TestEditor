@@ -39,11 +39,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - run: cargo build --release
       - name: Package
-        shell: bash
+        shell: pwsh
         run: |
-          mkdir -p dist
-          cp target/release/rustdoc.exe dist/rustdoc.exe
-          zip -j rustdoc-windows-x86_64.zip dist/rustdoc.exe
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/rustdoc.exe dist/rustdoc.exe
+          Compress-Archive -Path dist/rustdoc.exe -DestinationPath rustdoc-windows-x86_64.zip -Force
       - uses: actions/upload-artifact@v4
         with:
           name: rustdoc-windows-x86_64
