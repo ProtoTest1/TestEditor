@@ -1,0 +1,9 @@
+[package]
+name = "rustdoc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.37.0"
+genpdf = "0.2.0"
+pulldown-cmark = "0.13.6"
